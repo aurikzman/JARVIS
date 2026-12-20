@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050b13" />
+  <title>JARVIS AI — Personal Intelligence System</title>
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">◈</div><span>JARVIS<span class="muted">.AI</span></span></div>
+      <div class="nav-label">WORKSPACE</div>
+      <button class="nav active" data-view="dashboard"><b>⌂</b> Dashboard</button>
+      <button class="nav" data-view="chat"><b>▤</b> AI Chat</button>
+      <button class="nav" data-view="memory"><b>◉</b> Memory</button>
+      <button class="nav" data-view="apps"><b>▦</b> Applications</button>
+      <div class="nav-label lower">SYSTEM</div>
+      <button class="nav" data-view="settings"><b>⚙</b> Settings</button>
+      <div class="sidebar-bottom"><div class="online-dot"></div><div><strong>JARVIS CORE</strong><small>All systems operational</small></div></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">PERSONAL INTELLIGENCE SYSTEM</div><h1 id="page-title">Command Center</h1></div>
+        <div class="top-actions"><div class="system-pill"><i></i> SYSTEM ONLINE</div><button class="icon-btn" id="themeBtn" title="Toggle glow">◐</button><div class="profile"><div class="profile-avatar">M</div><div><strong>Commander</strong><small>Administrator</small></div></div></div>
+      </header>
+
+      <section class="dashboard view active" id="dashboard">
+        <div class="welcome-row"><div><div class="eyebrow">SUNDAY, DECEMBER 20, 2026</div><h2>Good evening, <span>Commander.</span></h2><p>Your systems are ready. What shall we do today?</p></div><div class="clock"><strong id="clock">--:--:--</strong><span id="date">LOADING DATE</span></div></div>
+
+        <div class="hero-grid">
+          <article class="panel core-panel">
+            <div class="panel-head"><span>JARVIS NEURAL CORE</span><span class="live-tag">● LIVE</span></div>
+            <div class="core-wrap">
+              <div class="core-orbit orbit-one"></div><div class="core-orbit orbit-two"></div><div class="core-orbit orbit-three"></div>
+              <div class="core-center"><div class="core-glyph">J</div></div>
+              <div class="core-caption"><strong id="core-state">STANDBY</strong><small id="core-sub">Awaiting your command</small></div>
+            </div>
+            <div class="core-controls"><button class="primary-btn" id="voiceBtn"><span>🎙</span> Activate voice</button><button class="secondary-btn" id="stopBtn">Stop</button></div>
+            <div class="voice-hint" id="voice-hint">Click activate voice and allow microphone access.</div>
+          </article>
+
+          <div class="right-stack">
+            <article class="panel avatar-panel">
+              <div class="panel-head"><span>HOLOGRAPHIC INTERFACE</span><span class="tiny-label">AVATAR / 01</span></div>
+              <div class="avatar-scene"><div class="avatar-ring"></div><div class="avatar-head"><div class="avatar-face"><i></i><b></b><em></em></div><div class="avatar-neck"></div><div class="avatar-body"></div></div><div class="scanline"></div><div class="avatar-label">AI ENTITY <span>J-01</span></div></div>
+              <div class="avatar-foot"><span><i></i> AVATAR READY</span><span>HOLOGRAM SIMULATION</span></div>
+            </article>
+            <article class="panel metrics-panel">
+              <div class="panel-head"><span>CORE TELEMETRY</span><span class="tiny-label">LOCAL DEVICE</span></div>
+              <div class="metric"><div><span>CPU LOAD</span><strong id="cpu">18%</strong></div><div class="bar"><i style="width:18%"></i></div></div>
+              <div class="metric"><div><span>MEMORY</span><strong id="memory">42%</strong></div><div class="bar"><i style="width:42%"></i></div></div>
+              <div class="metric"><div><span>NETWORK</span><strong>CONNECTED</strong></div><div class="bar"><i style="width:86%"></i></div></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="lower-grid">
+          <article class="panel chat-panel">
+            <div class="panel-head"><span>SECURE COMMUNICATION</span><button class="text-btn" data-goto="chat">OPEN CHAT ↗</button></div>
+            <div class="messages" id="messages"><div class="message assistant"><div class="mini-mark">J</div><div><small>JARVIS · JUST NOW</small><p>Good evening, Commander. All systems are online. How may I assist you?</p></div></div></div>
+            <form class="composer" id="chatForm"><input id="chatInput" autocomplete="off" placeholder="Enter a command or ask JARVIS anything..." /><button type="submit" aria-label="Send">➤</button></form>
+          </article>
+          <article class="panel quick-panel">
+            <div class="panel-head"><span>QUICK ACCESS</span><span class="tiny-label">TOOLS</span></div>
+            <div class="quick-grid">
+              <button class="quick" data-command="Buka pencarian web"><span>⌕</span>Web search</button>
+              <button class="quick" data-command="Buka kalkulator"><span>＋</span>Calculator</button>
+              <button class="quick" data-command="Buka catatan"><span>▤</span>Notepad</button>
+              <button class="quick" data-command="Tampilkan kalender"><span>▦</span>Calendar</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="simple-view view" id="chat"><article class="panel full-panel"><div class="panel-head"><span>JARVIS CONVERSATION</span><span class="live-tag">● ENCRYPTED SESSION</span></div><div class="messages big-messages" id="fullMessages"></div><form class="composer" id="fullChatForm"><input id="fullChatInput" placeholder="Talk to JARVIS..." autocomplete="off"/><button>➤</button></form></article></section>
+      <section class="simple-view view" id="memory"><article class="panel full-panel"><div class="panel-head"><span>MEMORY ARCHIVE</span><span class="tiny-label">LOCAL SESSION</span></div><div class="empty-state"><div class="empty-icon">◉</div><h2>Memory archive</h2><p>Conversation memory is stored only for this browser session in this starter build.</p><button class="secondary-btn" id="clearMemory">Clear session</button></div></article></section>
+      <section class="simple-view view" id="apps"><article class="panel full-panel"><div class="panel-head"><span>APPLICATIONS</span><span class="tiny-label">QUICK LAUNCH</span></div><div class="app-list"><button class="app-tile" data-command="Buka pencarian web"><b>⌕</b><strong>Web Search</strong><small>Open search engine</small></button><button class="app-tile" data-command="Buka kalkulator"><b>＋</b><strong>Calculator</strong><small>Open calculator</small></button><button class="app-tile" data-command="Buka catatan"><b>▤</b><strong>Notepad</strong><small>Open notes</small></button><button class="app-tile" data-command="Tampilkan kalender"><b>▦</b><strong>Calendar</strong><small>Open calendar</small></button></div></article></section>
+      <section class="simple-view view" id="settings"><article class="panel full-panel"><div class="panel-head"><span>SYSTEM CONFIGURATION</span><span class="tiny-label">PREFERENCES</span></div><div class="settings-list"><label>Assistant language<select id="language"><option value="id-ID">Bahasa Indonesia</option><option value="en-US">English</option></select></label><label>Speech voice<select id="voiceSelect"><option value="default">System default</option></select></label><label class="toggle-row">Enable spoken responses<input type="checkbox" id="speechToggle" checked></label><label class="toggle-row">Reduce visual effects<input type="checkbox" id="effectsToggle"></label><p class="settings-note">AI replies in this starter build are local demo responses. Connect an AI provider in a secure backend to enable real AI conversations. Never put private API keys in frontend code.</p></div></article></section>
+
+      <footer><span>JARVIS AI <b>●</b> PERSONAL INTELLIGENCE SYSTEM</span><span>BUILD 1.0.0 <b>·</b> DESKTOP INTERFACE</span></footer>
+    </main>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
